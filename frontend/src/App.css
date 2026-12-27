@@ -299,3 +299,157 @@ body {
     color: #16a34a;
     font-weight: bold;
 }
+/* Register Pond Button */
+.register-pond-btn {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-bottom: 20px;
+    transition: 0.3s ease;
+}
+
+.register-pond-btn:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+}
+/* Pond Registration Form */
+.pond-form {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    max-width: 600px;
+    margin-bottom: 25px;
+}
+
+.pond-form h2 {
+    color: #1e293b;
+    margin-bottom: 20px;
+}
+
+.pond-form input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    box-sizing: border-box;
+}
+
+.pond-form button {
+    background: #16a34a;
+    color: white;
+    padding: 11px 20px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.pond-form button:hover {
+    background: #15803d;
+}
+
+/* Pond Health Score */
+
+.health-score-card {
+  margin-top: 25px;
+  padding: 25px;
+}
+
+.health-score-value {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 20px 0 5px;
+}
+
+.health-score-value span:first-child {
+  font-size: 48px;
+  font-weight: 800;
+}
+
+.health-score-value span:last-child {
+  font-size: 20px;
+  color: #777;
+}
+
+.health-score-label {
+  margin: 5px 0 15px;
+}
+
+.health-progress-track {
+  width: 100%;
+  height: 12px;
+  background: #e5e7eb;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 22px;
+}
+
+.health-progress-fill {
+  height: 100%;
+  background: #16a34a;
+  border-radius: 20px;
+  transition: width 0.5s ease;
+}
+
+.data-completeness {
+  padding: 15px;
+  margin: 15px 0;
+  background: rgba(100, 150, 150, 0.08);
+  border-radius: 10px;
+}
+
+.data-completeness h3 {
+  margin-top: 0;
+}
+
+.health-score-card small {
+  display: block;
+  margin-top: 15px;
+  color: #777;
+  line-height: 1.5;
+}
+
+.ai-analysis-card .model-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.ai-analysis-card .model-card {
+  background: #ffffff;
+  padding: 18px;
+  border: 1px solid #dbe4ea;
+  border-radius: 12px;
+}
+
+.ai-analysis-card .model-card h4 {
+  color: #173b57;
+  margin-bottom: 12px;
+}
+
+.ai-analysis-card .model-card p {
+  color: #64748b;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.ai-analysis-card .combined-result {
+  margin-top: 20px;
+  padding: 20px;
+  border-radius: 12px;
+  text-align: center;
+}
+
+@media (max-width: 700px) {
+  .ai-analysis-card .model-grid {
+    grid-template-columns: 1fr;
+  }
+}

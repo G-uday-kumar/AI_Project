@@ -1,0 +1,354 @@
+/* Main panel */
+
+.wq-panel {
+    width: 100%;
+    box-sizing: border-box;
+    background: #ffffff;
+    border: 1px solid #e5eee8;
+    border-radius: 15px;
+    padding: 24px;
+    margin-bottom: 22px;
+    box-shadow: 0 3px 14px rgba(20, 70, 50, 0.04);
+}
+
+.wq-panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 24px;
+}
+
+.wq-eyebrow {
+    color: #16845e;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+}
+
+.wq-panel-heading h2 {
+    color: #164b3a;
+    font-size: 20px;
+    margin: 7px 0;
+}
+
+.wq-panel-heading p {
+    color: #84958d;
+    font-size: 13px;
+    margin: 0;
+}
+
+.wq-heading-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #16845e;
+    background: #e8f5ed;
+    flex-shrink: 0;
+}
+
+/* Form */
+
+.wq-form-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.wq-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.wq-field label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #425e51;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.wq-field label svg {
+    color: #16845e;
+}
+
+.wq-input-wrapper {
+    display: flex;
+    align-items: center;
+    border: 1px solid #dce8df;
+    border-radius: 9px;
+    background: #fbfdfb;
+    padding-right: 12px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.wq-input-wrapper:focus-within {
+    border-color: #16845e;
+    box-shadow: 0 0 0 3px rgba(22, 132, 94, 0.09);
+}
+
+.wq-input-wrapper input {
+    width: 100%;
+    min-width: 0;
+    padding: 12px;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #244a39;
+    font-size: 14px;
+}
+
+.wq-input-wrapper input::placeholder {
+    color: #a8b5ad;
+}
+
+.wq-input-wrapper span {
+    color: #819389;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.wq-form-footer {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 24px;
+}
+
+.wq-save-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 12px 21px;
+    border: none;
+    border-radius: 8px;
+    background: #16845e;
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.wq-save-button:hover {
+    background: #106b4b;
+}
+
+.wq-save-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.wq-form-message {
+    font-size: 13px;
+    margin: 0;
+}
+
+.wq-form-message.success {
+    color: #16845e;
+}
+
+.wq-form-message.error {
+    color: #d64c45;
+}
+
+/* History */
+
+.wq-history-panel {
+    overflow: hidden;
+}
+
+.wq-table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.wq-history-table {
+    width: 100%;
+    min-width: 750px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.wq-history-table th {
+    padding: 14px 13px;
+    background: #e8f5ed;
+    color: #23684e;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.wq-history-table td {
+    padding: 14px 13px;
+    border-bottom: 1px solid #edf2ee;
+    color: #526b5e;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.wq-history-table tbody tr:hover {
+    background: #f5faf6;
+}
+
+.wq-date-cell {
+    font-weight: 600;
+    color: #315b46 !important;
+}
+
+.wq-table-footer {
+    padding-top: 15px;
+    color: #819389;
+    font-size: 12px;
+}
+
+.wq-state-message {
+    padding: 35px 15px;
+    text-align: center;
+    color: #71877c;
+    font-size: 14px;
+}
+
+.wq-error {
+    color: #d64c45;
+}
+
+.wq-empty-state {
+    text-align: center;
+    padding: 40px 15px;
+    color: #84958d;
+}
+
+.wq-empty-state svg {
+    color: #16845e;
+}
+
+.wq-empty-state h3 {
+    color: #164b3a;
+    font-size: 17px;
+}
+
+.wq-empty-state p {
+    font-size: 13px;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+    .wq-form-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .wq-panel {
+        padding: 17px;
+    }
+
+    .wq-panel-heading h2 {
+        font-size: 17px;
+    }
+
+    .wq-form-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .wq-form-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .wq-save-button {
+        width: 100%;
+    }
+}
+/* Water Quality Chart */
+
+.wq-chart-panel {
+    min-height: 390px;
+}
+
+.wq-chart-container {
+    width: 100%;
+    height: 310px;
+    margin-top: 10px;
+}
+
+.wq-chart-legend {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 22px;
+    margin-bottom: 12px;
+}
+
+.wq-chart-legend span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #60776b;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.wq-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.temperature-dot {
+    background: #e67e22;
+}
+
+.ph-dot {
+    background: #3498db;
+}
+
+.oxygen-dot {
+    background: #16a085;
+}
+
+.wq-chart-footer {
+    border-top: 1px solid #edf2ee;
+    margin-top: 10px;
+    padding-top: 13px;
+    color: #819389;
+    font-size: 12px;
+}
+
+@media (max-width: 600px) {
+    .wq-chart-panel {
+        padding: 14px;
+    }
+
+    .wq-chart-container {
+        height: 270px;
+    }
+
+    .wq-chart-legend {
+        gap: 12px;
+    }
+
+    .wq-chart-legend span {
+        font-size: 11px;
+    }
+}
+.wq-field-error {
+    display: block;
+    color: #dc2626;
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+.wq-input-wrapper input[aria-invalid="true"] {
+    border-color: #dc2626;
+}

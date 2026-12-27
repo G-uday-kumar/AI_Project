@@ -1,0 +1,373 @@
+.pond-page {
+    width: 100%;
+    padding: 24px;
+    color: #183b32;
+}
+
+/* Header */
+
+.pond-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(120deg, #e7f5ed, #f3faf6);
+    padding: 28px;
+    border-radius: 16px;
+    margin-bottom: 24px;
+}
+
+.pond-subtitle {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: #16845e;
+}
+
+.pond-header h2 {
+    font-size: 27px;
+    margin: 10px 0;
+    color: #164b3a;
+}
+
+.pond-header p {
+    color: #668076;
+    margin: 0;
+}
+
+.pond-header-icon {
+    width: 65px;
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #d0eddd;
+    color: #16845e;
+    border-radius: 16px;
+}
+
+/* Statistics */
+
+.pond-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.pond-stat-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 22px;
+    background: white;
+    border: 1px solid #e5eee8;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px rgba(20, 70, 50, 0.04);
+}
+
+.pond-stat-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e5f5ec;
+    color: #16845e;
+    border-radius: 12px;
+}
+
+.pond-stat-card h3 {
+    font-size: 25px;
+    margin: 0;
+    color: #164b3a;
+}
+
+.pond-stat-card p {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: #789087;
+}
+
+/* Pond List */
+
+.pond-list-section {
+    background: #ffffff;
+    padding: 24px;
+    border: 1px solid #e7eee9;
+    border-radius: 16px;
+}
+
+.pond-list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.pond-list-header h3 {
+    font-size: 20px;
+    margin: 0;
+    color: #164b3a;
+}
+
+.pond-list-header p {
+    font-size: 13px;
+    color: #84958d;
+    margin: 6px 0 0;
+}
+
+.pond-count {
+    background: #e8f5ed;
+    color: #16845e;
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Cards Grid */
+
+.pond-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.pond-card {
+    padding: 20px;
+    border: 1px solid #e5eee8;
+    border-radius: 14px;
+    background: #ffffff;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pond-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(20, 70, 50, 0.08);
+}
+
+.pond-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.pond-card-icon {
+    width: 44px;
+    height: 44px;
+    background: #e8f5ed;
+    color: #16845e;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+}
+
+.pond-id {
+    font-size: 11px;
+    font-weight: 700;
+    color: #879a90;
+    letter-spacing: 0.7px;
+}
+
+.pond-name {
+    margin: 17px 0;
+    font-size: 19px;
+    color: #164b3a;
+    overflow-wrap: anywhere;
+}
+
+/* Pond Details */
+
+.pond-details {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    padding: 15px 0;
+    border-top: 1px solid #edf2ee;
+    border-bottom: 1px solid #edf2ee;
+}
+
+.pond-details div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #71877c;
+    font-size: 13px;
+    min-width: 0;
+}
+
+.pond-details svg {
+    color: #24936b;
+    flex-shrink: 0;
+}
+
+.pond-details span {
+    overflow-wrap: anywhere;
+}
+
+/* Buttons */
+
+.pond-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.pond-actions button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.pond-edit-btn,
+.pond-save-btn {
+    background: #16845e;
+    color: white;
+}
+
+.pond-edit-btn:hover,
+.pond-save-btn:hover {
+    background: #106b4b;
+}
+
+.pond-delete-btn {
+    background: #fff0ef;
+    color: #d64c45;
+}
+
+.pond-delete-btn:hover {
+    background: #ffe0de;
+}
+
+.pond-cancel-btn {
+    background: #edf1ef;
+    color: #53665c;
+}
+
+/* Edit Form */
+
+.pond-edit-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.pond-edit-form h3 {
+    margin: 0 0 8px;
+    color: #164b3a;
+}
+
+.pond-edit-form label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #61796d;
+}
+
+.pond-edit-form input {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #dce8df;
+    border-radius: 8px;
+    outline: none;
+    font-size: 13px;
+    box-sizing: border-box;
+}
+
+.pond-edit-form input:focus {
+    border-color: #16845e;
+    box-shadow: 0 0 0 3px rgba(22, 132, 94, 0.1);
+}
+
+/* Empty and Loading */
+
+.pond-message,
+.pond-empty {
+    text-align: center;
+    padding: 45px 15px;
+    color: #71877c;
+}
+
+.pond-error {
+    color: #c34444;
+}
+
+.pond-error button {
+    display: block;
+    margin: 12px auto 0;
+    padding: 9px 16px;
+    background: #16845e;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.pond-empty svg {
+    color: #16845e;
+}
+
+.pond-empty h3 {
+    color: #164b3a;
+    margin-bottom: 5px;
+}
+
+/* Responsive Design */
+
+@media (max-width: 1000px) {
+    .pond-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .pond-page {
+        padding: 12px;
+    }
+
+    .pond-header {
+        padding: 20px;
+    }
+
+    .pond-header h2 {
+        font-size: 22px;
+    }
+
+    .pond-header-icon {
+        width: 48px;
+        height: 48px;
+    }
+
+    .pond-stats {
+        gap: 10px;
+    }
+
+    .pond-stat-card {
+        padding: 14px;
+        gap: 10px;
+    }
+
+    .pond-stat-card h3 {
+        font-size: 21px;
+    }
+
+    .pond-list-section {
+        padding: 15px;
+    }
+
+    .pond-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .pond-actions button {
+        flex: 1;
+    }
+}

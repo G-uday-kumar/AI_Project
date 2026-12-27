@@ -3,6 +3,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 from app.models.water_quality import WaterQuality
 from sqlalchemy import desc
+from app.ml.prediction_service import predict_anomaly
 
 
 from app.database import get_db
@@ -120,12 +121,33 @@ def get_pond_dashboard(pond_id: int, db: Session = Depends(get_db)):
                 "fish_species": pond.fish_species
             },
             "latest_reading": None,
+            "analysis": None,
+            "ai_prediction": None,
             "message": "No water quality readings available"
         }
 
     from app.services.water_quality_service import analyze_water_quality
 
     analysis = analyze_water_quality(latest_reading)
+
+    # AI anomaly prediction
+    ai_prediction = None
+
+    if (
+        latest_reading.dissolved_oxygen is not None
+        and latest_reading.ph is not None
+        and latest_reading.temperature is not None
+    ):
+        ai_prediction = predict_anomaly(
+            do=latest_reading.dissolved_oxygen,
+            ph=latest_reading.ph,
+            temperature=latest_reading.temperature
+        )
+    else:
+        ai_prediction = {
+            "status": "Not Available",
+            "message": "Required readings (DO, pH, temperature) are missing"
+        }
 
     return {
         "pond": {
@@ -143,5 +165,6 @@ def get_pond_dashboard(pond_id: int, db: Session = Depends(get_db)):
             "turbidity": latest_reading.turbidity,
             "recorded_at": latest_reading.recorded_at
         },
-        "analysis": analysis
+        "analysis": analysis,
+        "ai_prediction": ai_prediction
     }

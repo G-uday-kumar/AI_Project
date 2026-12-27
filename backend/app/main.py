@@ -9,6 +9,7 @@ from app.api.pond import router as pond_router
 from app.api.water_quality import router as water_quality_router
 # create DB table
 Base.metadata.create_all(bind=engine)
+from app.api import ml
 
 app = FastAPI(
     title="AquaGuard AI",
@@ -25,6 +26,7 @@ app.add_middleware(
 # Register API routes
 app.include_router(pond_router)
 app.include_router(water_quality_router)
+app.include_router(ml.router)
 
 @app.get("/")
 def home():

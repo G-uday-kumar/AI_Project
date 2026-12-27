@@ -1,74 +1,131 @@
-
+import { CalendarDays, History } from "lucide-react";
 import { useEffect, useState } from "react";
 import API from "../services/api";
+import "./WaterQuality.css";
 
 function WaterQualityHistory({ pondId, refreshKey }) {
-  const [readings, setReadings] = useState([]);
-  const [loading, setLoading] = useState(true);
+    const [readings, setReadings] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
 
-  useEffect(() => {
-    if (!pondId) return;
+    useEffect(() => {
+        if (!pondId) {
+            setReadings([]);
+            setLoading(false);
+            return;
+        }
 
-    setLoading(true);
+        const loadHistory = async () => {
+            try {
+                setLoading(true);
+                setError("");
 
-    API.get("/water-quality/")
-      .then((response) => {
-        const pondReadings = response.data
-          .filter((item) => item.pond_id === Number(pondId))
-          .sort(
-            (a, b) =>
-              new Date(b.recorded_at) - new Date(a.recorded_at)
-          );
+                const response = await API.get("/water-quality/");
 
-        setReadings(pondReadings);
-      })
-      .catch((error) => {
-        console.error("Unable to load history:", error);
-      })
-      .finally(() => setLoading(false));
-  }, [pondId, refreshKey]);
+                const pondReadings = response.data
+                    .filter(
+                        (item) => item.pond_id === Number(pondId)
+                    )
+                    .sort(
+                        (a, b) =>
+                            new Date(b.recorded_at) -
+                            new Date(a.recorded_at)
+                    );
 
-  return (
-    <div className="analysis-card">
-      <h2>Water Quality History</h2>
+                setReadings(pondReadings);
+            } catch (error) {
+                console.error("Unable to load history:", error);
+                setError("Unable to load water-quality history.");
+            } finally {
+                setLoading(false);
+            }
+        };
 
-      {loading ? (
-        <p>Loading history...</p>
-      ) : readings.length === 0 ? (
-        <p>No historical readings available.</p>
-      ) : (
-        <div style={{ overflowX: "auto" }}>
-          <table>
-            <thead>
-              <tr>
-                <th>Date</th>
-                <th>Temperature</th>
-                <th>pH</th>
-                <th>Dissolved Oxygen</th>
-                <th>Ammonia</th>
-                <th>Turbidity</th>
-              </tr>
-            </thead>
+        loadHistory();
+    }, [pondId, refreshKey]);
 
-            <tbody>
-              {readings.map((item) => (
-                <tr key={item.id}>
-                  <td>
-                    {new Date(item.recorded_at).toLocaleString()}
-                  </td>
-                  <td>{item.temperature ?? "N/A"}</td>
-                  <td>{item.ph ?? "N/A"}</td>
-                  <td>{item.dissolved_oxygen ?? "N/A"}</td>
-                  <td>{item.ammonia ?? "N/A"}</td>
-                  <td>{item.turbidity ?? "N/A"}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
-    </div>
-  );
+    const formatDate = (date) => {
+        if (!date) return "N/A";
+
+        return new Date(date).toLocaleString("en-IN", {
+            dateStyle: "medium",
+            timeStyle: "short"
+        });
+    };
+
+    const formatValue = (value) => {
+        return value === null || value === undefined
+            ? "N/A"
+            : value;
+    };
+
+    return (
+        <section className="wq-panel wq-history-panel">
+            <div className="wq-panel-heading">
+                <div>
+                    <span className="wq-eyebrow">RECORDS</span>
+                    <h2>Water Quality History</h2>
+                    <p>Review previously recorded pond measurements.</p>
+                </div>
+
+                <div className="wq-heading-icon">
+                    <History size={25} />
+                </div>
+            </div>
+
+            {loading ? (
+                <div className="wq-state-message">
+                    Loading water-quality records...
+                </div>
+            ) : error ? (
+                <div className="wq-state-message wq-error">
+                    {error}
+                </div>
+            ) : readings.length === 0 ? (
+                <div className="wq-empty-state">
+                    <CalendarDays size={35} />
+                    <h3>No readings available</h3>
+                    <p>Save a water-quality reading to see its history here.</p>
+                </div>
+            ) : (
+                <div className="wq-table-container">
+                    <table className="wq-history-table">
+                        <thead>
+                            <tr>
+                                <th>Date & Time</th>
+                                <th>Temperature (°C)</th>
+                                <th>pH</th>
+                                <th>DO (mg/L)</th>
+                                <th>Ammonia (mg/L)</th>
+                                <th>Turbidity (NTU)</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {readings.map((item) => (
+                                <tr key={item.id}>
+                                    <td className="wq-date-cell">
+                                        {formatDate(item.recorded_at)}
+                                    </td>
+                                    <td>{formatValue(item.temperature)}</td>
+                                    <td>{formatValue(item.ph)}</td>
+                                    <td>{formatValue(item.dissolved_oxygen)}</td>
+                                    <td>{formatValue(item.ammonia)}</td>
+                                    <td>{formatValue(item.turbidity)}</td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
+            )}
+
+            {!loading && readings.length > 0 && (
+                <div className="wq-table-footer">
+                    Showing {readings.length} recorded readings
+                </div>
+            )}
+        </section>
+    );
 }
 
 export default WaterQualityHistory;
